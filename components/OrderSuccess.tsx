@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import CheckCircleIcon from './icons/CheckCircleIcon';
 import TruckIcon from './icons/TruckIcon';
 import FireIcon from './icons/FireIcon';
+import { OrderPaymentReceipt } from './icons/Checkout';
 
 type OrderStatus = 'Preparing' | 'Out for Delivery' | 'Delivered' | null;
 
@@ -10,10 +11,26 @@ interface OrderSuccessProps {
     onClose: () => void;
     orderNumber: string;
     orderStatus: OrderStatus;
+    paymentReceipt: OrderPaymentReceipt | null;
     onCancelOrder: () => void;
 }
 
-const OrderSuccess: React.FC<OrderSuccessProps> = ({ isOpen, onClose, orderNumber, orderStatus, onCancelOrder }) => {
+const OrderSuccess: React.FC<OrderSuccessProps> = ({
+    isOpen,
+    onClose,
+    orderNumber,
+    orderStatus,
+    paymentReceipt,
+    onCancelOrder,
+}) => {
+    const [confirmingCancel, setConfirmingCancel] = useState(false);
+
+    useEffect(() => {
+        if (!isOpen) {
+            setConfirmingCancel(false);
+        }
+    }, [isOpen]);
+
     if (!isOpen) return null;
 
     const statuses: Exclude<OrderStatus, null>[] = ['Preparing', 'Out for Delivery', 'Delivered'];
@@ -29,18 +46,12 @@ const OrderSuccess: React.FC<OrderSuccessProps> = ({ isOpen, onClose, orderNumbe
         };
     };
 
-    const handleCancelClick = () => {
-        if (window.confirm('Are you sure you want to cancel your order? This action cannot be undone.')) {
-            onCancelOrder();
-        }
-    };
-
     const statusIcons = [
         <FireIcon key="preparing" className="h-6 w-6" />,
         <TruckIcon key="delivery" className="h-6 w-6" />,
         <CheckCircleIcon key="delivered" className="h-6 w-6" />,
     ];
-    
+
     const renderMainIcon = () => {
         switch (orderStatus) {
             case 'Delivered':
@@ -53,39 +64,82 @@ const OrderSuccess: React.FC<OrderSuccessProps> = ({ isOpen, onClose, orderNumbe
                 );
             case 'Preparing':
             default:
-                 return (
+                return (
                     <div className="mx-auto mb-4 h-20 w-20 text-brand-secondary flex items-center justify-center">
                         <FireIcon className="h-16 w-16" />
                     </div>
                 );
         }
-    }
+    };
 
     return (
         <div className="fixed inset-0 bg-black bg-opacity-60 z-50 flex justify-center items-center p-4">
-            <div className="bg-white rounded-lg shadow-2xl w-full max-w-md p-8 text-center transform transition-all duration-300 scale-100 animate-fade-in-up">
+            <div className="bg-white rounded-xl shadow-2xl w-full max-w-md p-8 text-center">
                 {renderMainIcon()}
-                <h2 className="text-2xl font-bold mb-2" style={{fontFamily: "'Playfair Display', serif"}}>
+                <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
                     {orderStatus === 'Delivered' ? 'Order Delivered!' : 'Order Placed Successfully!'}
                 </h2>
-                <p className="text-gray-600 mb-6">Thank you for your purchase. You can track the status of your order below.</p>
-                <p className="text-lg font-semibold text-brand-dark mb-8">Your Order ID: #{orderNumber}</p>
-                
+                <p className="text-gray-600 text-sm mb-4">
+                    Thank you for ordering from Go Kitchen. Track your order progress below.
+                </p>
+                <p className="text-base font-semibold text-brand-dark mb-5 tabular-nums">
+                    Order ID: #{orderNumber}
+                </p>
+
+                {paymentReceipt && (
+                    <div className="bg-gray-50 border border-gray-200 rounded-lg p-3.5 text-xs text-left space-y-1.5 mb-6">
+                        <div className="flex justify-between">
+                            <span className="text-gray-500">Payment Method</span>
+                            <span className="font-semibold text-brand-dark">{paymentReceipt.paymentLabel}</span>
+                        </div>
+                        <div className="flex justify-between">
+                            <span className="text-gray-500">Reference</span>
+                            <span className="font-mono text-brand-dark">{paymentReceipt.reference}</span>
+                        </div>
+                        <div className="flex justify-between pt-1 border-t border-gray-200">
+                            <span className="text-gray-500">
+                                {paymentReceipt.isPaid ? 'Amount Paid' : 'Due on Delivery'}
+                            </span>
+                            <span className="font-bold text-brand-secondary tabular-nums">
+                                ₦{paymentReceipt.total.toLocaleString()}
+                            </span>
+                        </div>
+                    </div>
+                )}
+
                 {/* Order Status Tracker */}
                 <div className="mb-8">
                     <div className="flex items-center">
                         {statuses.map((status, index) => (
                             <React.Fragment key={status}>
                                 <div className="flex flex-col items-center">
-                                    <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-colors duration-500 ${getStatusClasses(index).bgColor}`}>
-                                        <div className={`transition-colors duration-500 ${getStatusClasses(index).iconColor}`}>
-                                           {statusIcons[index]}
+                                    <div
+                                        className={`w-12 h-12 rounded-full flex items-center justify-center transition-colors duration-500 ${
+                                            getStatusClasses(index).bgColor
+                                        }`}
+                                    >
+                                        <div
+                                            className={`transition-colors duration-500 ${
+                                                getStatusClasses(index).iconColor
+                                            }`}
+                                        >
+                                            {statusIcons[index]}
                                         </div>
                                     </div>
-                                    <p className={`mt-2 text-xs transition-colors duration-500 ${getStatusClasses(index).textColor}`}>{status}</p>
+                                    <p
+                                        className={`mt-2 text-xs transition-colors duration-500 ${
+                                            getStatusClasses(index).textColor
+                                        }`}
+                                    >
+                                        {status}
+                                    </p>
                                 </div>
                                 {index < statuses.length - 1 && (
-                                    <div className={`flex-1 h-1 mx-2 transition-colors duration-500 ${getStatusClasses(index).lineColor}`}></div>
+                                    <div
+                                        className={`flex-1 h-1 mx-2 transition-colors duration-500 ${
+                                            getStatusClasses(index).lineColor
+                                        }`}
+                                    ></div>
                                 )}
                             </React.Fragment>
                         ))}
@@ -93,22 +147,47 @@ const OrderSuccess: React.FC<OrderSuccessProps> = ({ isOpen, onClose, orderNumbe
                 </div>
 
                 <div className="space-y-3">
-                     <button 
+                    <button
                         onClick={onClose}
-                        className="w-full bg-brand-primary text-white font-bold py-3 rounded-lg hover:bg-amber-600 transition-colors duration-300"
+                        className="w-full bg-brand-primary text-white font-bold py-3 rounded-lg hover:bg-amber-600 transition-colors"
                     >
-                        {orderStatus === 'Delivered' ? 'Great!' : 'Continue Shopping'}
+                        {orderStatus === 'Delivered' ? 'Done' : 'Continue Shopping'}
                     </button>
-                    {orderStatus === 'Preparing' && (
+
+                    {orderStatus === 'Preparing' && !confirmingCancel && (
                         <button
-                            onClick={handleCancelClick}
-                            className="w-full bg-transparent text-red-600 font-semibold py-2 px-4 rounded-lg border-2 border-red-200 hover:bg-red-50 hover:border-red-500 transition-colors duration-300"
+                            type="button"
+                            onClick={() => setConfirmingCancel(true)}
+                            className="w-full bg-transparent text-red-600 font-semibold py-2 px-4 rounded-lg border border-red-200 hover:bg-red-50 transition-colors text-sm"
                         >
                             Cancel Order
                         </button>
                     )}
-                </div>
 
+                    {orderStatus === 'Preparing' && confirmingCancel && (
+                        <div className="border border-red-200 bg-red-50 rounded-lg p-3 space-y-2">
+                            <p className="text-xs font-medium text-red-800">
+                                Cancel order #{orderNumber}?
+                            </p>
+                            <div className="flex gap-2 justify-center">
+                                <button
+                                    type="button"
+                                    onClick={() => setConfirmingCancel(false)}
+                                    className="px-3 py-1.5 text-xs font-medium bg-white border border-gray-300 rounded text-gray-700 hover:bg-gray-50"
+                                >
+                                    Keep Order
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={onCancelOrder}
+                                    className="px-3 py-1.5 text-xs font-semibold bg-red-600 text-white rounded hover:bg-red-700"
+                                >
+                                    Confirm Cancel
+                                </button>
+                            </div>
+                        </div>
+                    )}
+                </div>
             </div>
         </div>
     );

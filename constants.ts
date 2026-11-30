@@ -1,5 +1,11 @@
+import { MenuItemData, BlogPost, ArtisanChef, ArtisanBooking } from './types';
+import artisanHeroImg from './src/assets/images/artisan_chef_hero_1796078238671.jpg';
+import chefKemiImg from './src/assets/images/chef_kemi_okafor_1796078239634.jpg';
+import chefSegunImg from './src/assets/images/chef_segun_adebayo_1796078240002.jpg';
+import chefChidinmaImg from './src/assets/images/chef_chidinma_nwosu_1796078240828.jpg';
+import chefDayoImg from './src/assets/images/chef_dayo_adeyemi_1796078240818.jpg';
 
-import { MenuItemData, BlogPost } from './types';
+export const ARTISAN_HERO_IMAGE = artisanHeroImg;
 
 export const INITIAL_MENU_ITEMS: MenuItemData[] = [
     {
@@ -10,6 +16,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/n9jGM4v.jpeg',
         category: 'Breakfast',
         isInStock: true,
+        dietaryTags: ['Vegetarian'],
+        nutrition: { calories: 340, protein: 11, carbs: 34, fat: 18, fiber: 9, sugar: 4, servingSize: '1 slice (210g)' },
         reviews: [
             { id: 'r1-1', userName: 'Sarah J.', rating: 5, comment: 'Absolutely delicious! The perfect start to my day.' },
             { id: 'r1-2', userName: 'Mike T.', rating: 4, comment: 'Really good, very fresh ingredients.' },
@@ -23,6 +31,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/gIetLT4.jpeg',
         category: 'Bowls',
         isInStock: true,
+        dietaryTags: ['Vegetarian', 'Gluten-Free'],
+        nutrition: { calories: 420, protein: 17, carbs: 54, fat: 15, fiber: 11, sugar: 8, servingSize: '1 bowl (380g)' },
         reviews: [
             { id: 'r2-1', userName: 'Emily R.', rating: 5, comment: 'So fresh and flavorful! I could eat this every day.' },
             { id: 'r2-2', userName: 'David L.', rating: 4, comment: 'A fantastic healthy option. The vinaigrette is amazing.' },
@@ -37,6 +47,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/Qv9GTkC.jpeg',
         category: 'Mains',
         isInStock: true,
+        dietaryTags: [],
+        nutrition: { calories: 710, protein: 42, carbs: 46, fat: 39, fiber: 3, sugar: 9, servingSize: '1 burger (330g)' },
         reviews: [
             { id: 'r3-1', userName: 'Chris P.', rating: 5, comment: 'One of the best burgers I have ever had. That sauce is incredible!' },
             { id: 'r3-2', userName: 'Jessica B.', rating: 5, comment: 'Perfectly cooked and so juicy. Worth every penny.' },
@@ -50,6 +62,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/TleMMSE.jpeg',
         category: 'Drinks',
         isInStock: true,
+        dietaryTags: ['Vegetarian', 'Gluten-Free'],
+        nutrition: { calories: 215, protein: 4, carbs: 41, fat: 4, fiber: 6, sugar: 26, servingSize: '400ml glass' },
         reviews: [
             { id: 'r4-1', userName: 'Anna K.', rating: 5, comment: 'My favorite go-to smoothie. So refreshing!' },
         ]
@@ -62,6 +76,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/069wDYc.jpeg',
         category: 'Mains',
         isInStock: true,
+        dietaryTags: ['Vegetarian', 'Gluten-Free'],
+        nutrition: { calories: 550, protein: 16, carbs: 66, fat: 24, fiber: 4, sugar: 3, servingSize: '1 plate (340g)' },
         reviews: [
             { id: 'r5-1', userName: 'Sophia L.', rating: 5, comment: 'Absolutely decadent. The truffle flavor is perfectly balanced.' },
             { id: 'r5-2', userName: 'Ben C.', rating: 4, comment: 'Very rich and creamy. A fantastic special occasion dish.' },
@@ -75,8 +91,10 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/YaRiYI3.jpeg',
         category: 'Desserts',
         isInStock: true,
+        dietaryTags: ['Vegetarian'],
+        nutrition: { calories: 490, protein: 7, carbs: 56, fat: 27, fiber: 4, sugar: 38, servingSize: '1 cake + scoop (210g)' },
         reviews: [
-             { id: 'r6-1', userName: 'Maria G.', rating: 5, comment: 'The perfect dessert. The molten chocolate was divine!' },
+            { id: 'r6-1', userName: 'Maria G.', rating: 5, comment: 'The perfect dessert. The molten chocolate was divine!' },
         ]
     },
     {
@@ -87,8 +105,10 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/CAZmFs5.jpeg',
         category: 'Nigerian Cuisine',
         isInStock: true,
+        dietaryTags: ['Gluten-Free', 'Spicy'],
+        nutrition: { calories: 595, protein: 35, carbs: 68, fat: 20, fiber: 5, sugar: 11, servingSize: '1 plate (440g)' },
         reviews: [
-            { id: 'r7-1', userName: 'Adekunle A.', rating: 5, comment: 'This is the real deal! Tastes just like my mother\'s Jollof. The chicken was perfectly grilled.' },
+            { id: 'r7-1', userName: 'Adekunle A.', rating: 5, comment: "This is the real deal! Tastes just like my mother's Jollof. The chicken was perfectly grilled." },
             { id: 'r7-2', userName: 'Fatima B.', rating: 5, comment: 'Absolutely amazing! The smoky flavor is top-notch.' },
             { id: 'r7-3', userName: 'James O.', rating: 4, comment: 'Very good Jollof rice. A classic done right.' },
         ]
@@ -101,6 +121,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/7liUPHY.jpeg',
         category: 'Nigerian Cuisine',
         isInStock: true,
+        dietaryTags: ['Gluten-Free', 'Spicy'],
+        nutrition: { calories: 680, protein: 34, carbs: 64, fat: 32, fiber: 7, sugar: 5, servingSize: '1 bowl + swallow (480g)' },
         reviews: [
             { id: 'r8-1', userName: 'Ngozi E.', rating: 5, comment: 'Rich, authentic, and delicious. Reminds me of home.' },
         ]
@@ -113,6 +135,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://th.bing.com/th/id/OIP.K5iglFn93tuIkxl7TrsyzAHaEK?w=274&h=180&c=7&r=0&o=7&cb=ucfimgc2&dpr=1.1&pid=1.7&rm=3',
         category: 'Nigerian Cuisine',
         isInStock: true,
+        dietaryTags: ['Gluten-Free', 'Spicy'],
+        nutrition: { calories: 410, protein: 38, carbs: 10, fat: 24, fiber: 2, sugar: 3, servingSize: '4 skewers (260g)' },
         reviews: [
             { id: 'r9-1', userName: 'Tunde K.', rating: 5, comment: 'The spice level is perfect! Best Suya in town.' },
             { id: 'r9-2', userName: 'Chioma V.', rating: 4, comment: 'Juicy and flavorful. Highly recommended.' },
@@ -126,6 +150,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/xKPGHrC.jpeg',
         category: 'Nigerian Cuisine',
         isInStock: true,
+        dietaryTags: ['Gluten-Free', 'Spicy'],
+        nutrition: { calories: 510, protein: 36, carbs: 44, fat: 20, fiber: 4, sugar: 3, servingSize: '1 bowl (420g)' },
         reviews: []
     },
     {
@@ -136,6 +162,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/ROlTCqM.jpeg',
         category: 'Nigerian Cuisine',
         isInStock: true,
+        dietaryTags: ['Gluten-Free'],
+        nutrition: { calories: 640, protein: 31, carbs: 26, fat: 46, fiber: 5, sugar: 4, servingSize: '1 bowl (410g)' },
         reviews: []
     },
     {
@@ -146,6 +174,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/a1ST4C3.jpeg',
         category: 'Nigerian Cuisine',
         isInStock: true,
+        dietaryTags: ['Gluten-Free', 'Spicy'],
+        nutrition: { calories: 530, protein: 38, carbs: 18, fat: 34, fiber: 7, sugar: 4, servingSize: '1 bowl (400g)' },
         reviews: []
     },
     {
@@ -156,6 +186,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/8EoUtnK.jpeg',
         category: 'Nigerian Cuisine',
         isInStock: true,
+        dietaryTags: ['Gluten-Free'],
+        nutrition: { calories: 545, protein: 37, carbs: 16, fat: 37, fiber: 8, sugar: 3, servingSize: '1 bowl (400g)' },
         reviews: []
     },
     {
@@ -166,6 +198,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/rKD31tq.jpeg',
         category: 'Mains',
         isInStock: true,
+        dietaryTags: [],
+        nutrition: { calories: 555, protein: 28, carbs: 68, fat: 18, fiber: 5, sugar: 8, servingSize: '1 plate (390g)' },
         reviews: []
     },
     {
@@ -176,6 +210,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/qcLE5NO.jpeg',
         category: 'Nigerian Cuisine',
         isInStock: true,
+        dietaryTags: ['Gluten-Free'],
+        nutrition: { calories: 460, protein: 33, carbs: 20, fat: 28, fiber: 6, sugar: 4, servingSize: '1 bowl (380g)' },
         reviews: []
     },
     {
@@ -186,6 +222,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/m8r3pTz.jpeg',
         category: 'Nigerian Cuisine',
         isInStock: true,
+        dietaryTags: ['Gluten-Free', 'Spicy'],
+        nutrition: { calories: 580, protein: 26, carbs: 67, fat: 23, fiber: 4, sugar: 4, servingSize: '1 plate (420g)' },
         reviews: []
     },
     {
@@ -196,6 +234,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/6s6HU9t.jpeg',
         category: 'Nigerian Cuisine',
         isInStock: true,
+        dietaryTags: ['Gluten-Free', 'Spicy'],
+        nutrition: { calories: 485, protein: 32, carbs: 17, fat: 33, fiber: 6, sugar: 5, servingSize: '1 bowl (380g)' },
         reviews: []
     },
     {
@@ -206,6 +246,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/Z7JHCXE.jpeg',
         category: 'Nigerian Cuisine',
         isInStock: true,
+        dietaryTags: ['Vegetarian', 'Gluten-Free'],
+        nutrition: { calories: 430, protein: 9, carbs: 74, fat: 12, fiber: 7, sugar: 6, servingSize: '1 bowl (390g)' },
         reviews: []
     },
     {
@@ -216,6 +258,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/xj48Jv8.jpeg',
         category: 'Sides & Sauces',
         isInStock: true,
+        dietaryTags: ['Vegetarian', 'Gluten-Free'],
+        nutrition: { calories: 290, protein: 11, carbs: 6, fat: 25, fiber: 0, sugar: 2, servingSize: '150ml tub' },
         reviews: []
     },
     {
@@ -226,6 +270,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/gD433Yd.jpeg',
         category: 'Desserts',
         isInStock: true,
+        dietaryTags: ['Vegetarian'],
+        nutrition: { calories: 420, protein: 5, carbs: 52, fat: 22, fiber: 1, sugar: 36, servingSize: '1 slice (160g)' },
         reviews: []
     },
     {
@@ -236,6 +282,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/KqfG1zT.jpeg',
         category: 'Desserts',
         isInStock: true,
+        dietaryTags: ['Vegetarian'],
+        nutrition: { calories: 450, protein: 8, carbs: 38, fat: 30, fiber: 1, sugar: 28, servingSize: '1 slice (165g)' },
         reviews: []
     },
     {
@@ -246,6 +294,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/rZbyvqK.jpeg',
         category: 'Drinks',
         isInStock: true,
+        dietaryTags: ['Vegetarian', 'Gluten-Free'],
+        nutrition: { calories: 140, protein: 0, carbs: 35, fat: 0, fiber: 0, sugar: 35, servingSize: '330ml can' },
         reviews: []
     },
     {
@@ -256,6 +306,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/vCNIa3T.jpeg',
         category: 'Drinks',
         isInStock: true,
+        dietaryTags: ['Vegetarian', 'Gluten-Free'],
+        nutrition: { calories: 150, protein: 0, carbs: 38, fat: 0, fiber: 0, sugar: 38, servingSize: '330ml can' },
         reviews: []
     },
     {
@@ -266,6 +318,8 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/tRkbPZr.jpeg',
         category: 'Drinks',
         isInStock: true,
+        dietaryTags: ['Vegetarian', 'Gluten-Free'],
+        nutrition: { calories: 0, protein: 0, carbs: 0, fat: 0, fiber: 0, sugar: 0, servingSize: '500ml bottle' },
         reviews: []
     },
     {
@@ -276,8 +330,161 @@ export const INITIAL_MENU_ITEMS: MenuItemData[] = [
         imageUrl: 'https://i.imgur.com/ou1WNeX.jpeg',
         category: 'Drinks',
         isInStock: true,
+        dietaryTags: ['Vegetarian', 'Gluten-Free'],
+        nutrition: { calories: 135, protein: 0, carbs: 34, fat: 0, fiber: 0, sugar: 34, servingSize: '330ml can' },
         reviews: []
     }
+];
+
+export const INITIAL_ARTISAN_CHEFS: ArtisanChef[] = [
+    {
+        id: 'chef-kemi',
+        name: 'Chef Kemi Okafor',
+        email: 'kemi@gokitchen.com',
+        title: 'Executive Private Chef',
+        specialty: 'Nigerian Fine Dining',
+        experienceYears: 11,
+        location: 'Victoria Island & Ikoyi, Lagos',
+        rating: 4.9,
+        reviewCount: 48,
+        baseRate: 85000,
+        extraGuestRate: 12000,
+        maxGuests: 16,
+        imageUrl: chefKemiImg,
+        bio: 'Trained in Lagos and London, Chef Kemi transforms heirloom West African ingredients into plated multi-course tasting dinners right in your home kitchen.',
+        sampleMenus: [
+            'Smoked Jollof Arancini & Tiger Prawn Pepper Soup',
+            '48-Hour Braised Short Rib with Ofada Jus & Plantain Purée',
+            'Spiced Hibiscus Poached Pear & Tigernut Cream',
+        ],
+        availableDays: ['Tue', 'Thu', 'Fri', 'Sat', 'Sun'],
+    },
+    {
+        id: 'chef-segun',
+        name: 'Chef Segun Adebayo',
+        email: 'segun@gokitchen.com',
+        title: 'Live-Fire & Grill Specialist',
+        specialty: 'Grill & Open-Flame',
+        experienceYears: 9,
+        location: 'Lekki & Mainland, Lagos',
+        rating: 4.8,
+        reviewCount: 39,
+        baseRate: 95000,
+        extraGuestRate: 12000,
+        maxGuests: 16,
+        imageUrl: chefSegunImg,
+        bio: 'Master of charcoal, yaji dry-rubs, and slow-smoked cuts. Chef Segun brings a complete terrace grill experience and interactive plating to garden dinners and celebrations.',
+        sampleMenus: [
+            'Artisanal Beef & King Prawn Suya Skewers',
+            'Char-Grilled Croaker with Yam Fries & Ata Din-Din',
+            'Smoky Charcoal Pineapple with Coconut Sorbet',
+        ],
+        availableDays: ['Wed', 'Fri', 'Sat', 'Sun'],
+    },
+    {
+        id: 'chef-chidinma',
+        name: 'Chef Chidinma Nwosu',
+        email: 'chidinma@gokitchen.com',
+        title: 'Culinary Nutritionist & Chef',
+        specialty: 'Healthy & Plant-Forward',
+        experienceYears: 8,
+        location: 'Anthony, Ikeja & Lekki, Lagos',
+        rating: 4.9,
+        reviewCount: 54,
+        baseRate: 70000,
+        extraGuestRate: 12000,
+        maxGuests: 16,
+        imageUrl: chefChidinmaImg,
+        bio: 'Specializing in vibrant gluten-free, plant-forward feasts and weekly in-home family meal prep tailored to exact nutritional and wellness goals.',
+        sampleMenus: [
+            'Roasted Sweet Potato & Quinoa Harvest Bowls',
+            'Coconut-Turmeric Cauliflower & Herb-Crusted Salmon',
+            'Matcha Chia Parfait with Fresh Berries',
+        ],
+        availableDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Sat'],
+    },
+    {
+        id: 'chef-dayo',
+        name: 'Chef Dayo Adeyemi',
+        email: 'dayo@gokitchen.com',
+        title: 'Continental & Pastry Artisan',
+        specialty: 'Continental & Pastry',
+        experienceYears: 13,
+        location: 'Ikoyi, VI & Banana Island, Lagos',
+        rating: 5.0,
+        reviewCount: 31,
+        baseRate: 90000,
+        extraGuestRate: 12000,
+        maxGuests: 16,
+        imageUrl: chefDayoImg,
+        bio: 'Former hotel executive pastry chef crafting classic European tasting menus, handmade pastas, and showstopping plated desserts in intimate home settings.',
+        sampleMenus: [
+            'Wild Mushroom & Black Truffle Risotto',
+            'Pan-Seared Sea Bass with Lemon Beurre Blanc',
+            'Molten 70% Dark Chocolate Tart & Raspberry Coulis',
+        ],
+        availableDays: ['Thu', 'Fri', 'Sat', 'Sun'],
+    },
+];
+
+export const INITIAL_ARTISAN_BOOKINGS: ArtisanBooking[] = [
+    {
+        id: 'ART-1042',
+        chefId: 'chef-kemi',
+        chefName: 'Chef Kemi Okafor',
+        customerName: 'Toluwanimi Balogun',
+        customerEmail: 'tolu.balogun@example.com',
+        customerPhone: '+234 803 441 9021',
+        address: '14 Bourdillon Road, Ikoyi, Lagos',
+        eventDate: '2026-12-05',
+        eventTime: '19:00',
+        guestCount: 6,
+        occasion: 'Anniversary Dinner',
+        dietaryNotes: 'No shellfish for 1 guest; extra spicy pepper sauce on the side.',
+        totalAmount: 109000,
+        status: 'Confirmed',
+        paymentMethod: 'transfer',
+        paymentStatus: 'Paid',
+        createdAt: '2026-11-28T10:15:00Z',
+    },
+    {
+        id: 'ART-1043',
+        chefId: 'chef-segun',
+        chefName: 'Chef Segun Adebayo',
+        customerName: 'Chidi Eze',
+        customerEmail: 'chidi.eze@example.com',
+        customerPhone: '+234 809 218 7734',
+        address: '8 Admiralty Way, Lekki Phase 1, Lagos',
+        eventDate: '2026-12-06',
+        eventTime: '17:30',
+        guestCount: 10,
+        occasion: 'Family Terrace BBQ',
+        dietaryNotes: 'Include vegetarian grilled skewers for 2 guests.',
+        totalAmount: 167000,
+        status: 'Pending',
+        paymentMethod: 'card',
+        paymentStatus: 'Paid',
+        createdAt: '2026-11-29T16:40:00Z',
+    },
+    {
+        id: 'ART-1044',
+        chefId: 'chef-chidinma',
+        chefName: 'Chef Chidinma Nwosu',
+        customerName: 'Amina Bello',
+        customerEmail: 'amina.bello@example.com',
+        customerPhone: '+234 812 503 1189',
+        address: '22 Joel Ogunnaike Street, Ikeja GRA, Lagos',
+        eventDate: '2026-12-04',
+        eventTime: '13:00',
+        guestCount: 4,
+        occasion: 'Weekly Wellness Meal Prep',
+        dietaryNotes: 'Strictly gluten-free and dairy-light menu.',
+        totalAmount: 70000,
+        status: 'Pending',
+        paymentMethod: 'delivery',
+        paymentStatus: 'Pay on Arrival',
+        createdAt: '2026-11-30T09:10:00Z',
+    },
 ];
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -305,7 +512,7 @@ export const BLOG_POSTS: BlogPost[] = [
         excerpt: 'Learn how our chefs at Go Kitchen balance nutrition and flavor, crafting meals that are both good for you and incredibly tasty.',
         imageUrl: 'https://picsum.photos/seed/blog3/600/400',
     },
-     {
+    {
         id: 'blog-4',
         title: 'The Art of Food Pairing',
         author: 'Sommelier Tunde',

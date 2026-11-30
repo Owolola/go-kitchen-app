@@ -1,180 +1,187 @@
-
-import React, { useState, useEffect } from 'react';
-import { CartItem } from '../../types';
+import React, { useState, useEffect, useMemo } from 'react';
+import { CartItem, PaymentMethod } from '../../types';
 import CloseIcon from './CloseIcon';
-import CreditCardIcon from './CreditCardIcon';
-import DevicePhoneMobileIcon from './DevicePhoneMobileIcon';
+import PaymentMethodSelector, {
+    INITIAL_PAYMENT_STATE,
+    PaymentFormState,
+    getPaymentMethodLabel,
+    validatePaymentState,
+} from '../PaymentMethodSelector';
+
+export interface OrderPaymentReceipt {
+    total: number;
+    paymentMethod: PaymentMethod;
+    paymentLabel: string;
+    reference: string;
+    isPaid: boolean;
+}
 
 interface CheckoutProps {
     isOpen: boolean;
     onClose: () => void;
     items: CartItem[];
-    onSubmit: () => void;
+    onSubmit: (receipt: OrderPaymentReceipt) => void;
 }
-
-type PaymentMethod = 'delivery' | 'card' | 'mobile';
 
 const Checkout: React.FC<CheckoutProps> = ({ isOpen, onClose, items, onSubmit }) => {
     const [name, setName] = useState('');
+    const [phone, setPhone] = useState('');
     const [address, setAddress] = useState('');
-    const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('delivery');
+    const [paymentState, setPaymentState] = useState<PaymentFormState>({
+        ...INITIAL_PAYMENT_STATE,
+        method: 'delivery',
+    });
+    const [errorMessage, setErrorMessage] = useState('');
 
-    // Card details state
-    const [cardNumber, setCardNumber] = useState('');
-    const [expiryDate, setExpiryDate] = useState('');
-    const [cvc, setCvc] = useState('');
-    
     const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const referenceCode = useMemo(
+        () => `GK-${Math.floor(100000 + Math.random() * 899999)}`,
+        [isOpen]
+    );
 
-    // Reset form state when modal is opened/closed
     useEffect(() => {
         if (!isOpen) {
             setName('');
+            setPhone('');
             setAddress('');
-            setPaymentMethod('delivery');
-            setCardNumber('');
-            setExpiryDate('');
-            setCvc('');
+            setPaymentState({ ...INITIAL_PAYMENT_STATE, method: 'delivery' });
+            setErrorMessage('');
         }
     }, [isOpen]);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        
+
         if (!name.trim()) {
-            alert('Please fill in your full name.');
+            setErrorMessage('Please enter your full name.');
             return;
         }
-
+        if (phone.trim().length < 10) {
+            setErrorMessage('Please enter a valid contact phone number.');
+            return;
+        }
         if (address.trim().length < 10) {
-            alert('Please enter a valid delivery address (at least 10 characters).');
+            setErrorMessage('Please enter a complete delivery address (at least 10 characters).');
             return;
         }
 
-        if (paymentMethod === 'card') {
-            if (!cardNumber.trim() || !expiryDate.trim() || !cvc.trim()) {
-                alert('Please fill in all card details.');
-                return;
-            }
-             // Basic validation for card number format could be added here
+        const paymentError = validatePaymentState(paymentState);
+        if (paymentError) {
+            setErrorMessage(paymentError);
+            return;
         }
-        
-        onSubmit();
+
+        setErrorMessage('');
+        onSubmit({
+            total: subtotal,
+            paymentMethod: paymentState.method,
+            paymentLabel: getPaymentMethodLabel(paymentState.method, paymentState),
+            reference: referenceCode,
+            isPaid: paymentState.method !== 'delivery',
+        });
     };
 
     if (!isOpen) return null;
 
     const getButtonText = () => {
-        switch (paymentMethod) {
-            case 'card':
-            case 'mobile':
-                return `Pay ₦${subtotal.toLocaleString()}`;
-            case 'delivery':
-            default:
-                return 'Place Order (Pay on Delivery)';
+        if (paymentState.method === 'delivery') {
+            return `Place Order · ₦${subtotal.toLocaleString()} on Delivery`;
         }
+        if (paymentState.method === 'transfer') {
+            return `Confirm Transfer · ₦${subtotal.toLocaleString()}`;
+        }
+        return `Pay ₦${subtotal.toLocaleString()}`;
     };
-    
-    const paymentOptionClasses = (method: PaymentMethod) => 
-        `flex items-center p-4 border rounded-lg cursor-pointer transition-all ${
-            paymentMethod === method 
-            ? 'bg-amber-50 border-brand-primary ring-2 ring-brand-primary' 
-            : 'bg-gray-50 hover:bg-gray-100'
-        }`;
 
     return (
         <div className="fixed inset-0 bg-black bg-opacity-60 z-50 flex justify-center items-center p-4">
-            <div className="bg-white rounded-lg shadow-2xl w-full max-w-lg transform transition-all duration-300 scale-100 animate-fade-in-up max-h-[95vh] flex flex-col">
-                <div className="flex justify-between items-center p-6 border-b sticky top-0 bg-white">
-                    <h2 className="text-2xl font-bold" style={{fontFamily: "'Playfair Display', serif"}}>Checkout</h2>
-                    <button onClick={onClose} className="text-gray-500 hover:text-gray-800">
+            <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg max-h-[95vh] flex flex-col">
+                <div className="flex justify-between items-center p-6 border-b sticky top-0 bg-white rounded-t-xl">
+                    <h2 className="text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>
+                        Checkout
+                    </h2>
+                    <button onClick={onClose} className="text-gray-500 hover:text-gray-800" aria-label="Close checkout">
                         <CloseIcon className="h-6 w-6" />
                     </button>
                 </div>
-                
+
                 <form onSubmit={handleSubmit} className="flex-grow overflow-y-auto">
-                    <div className="p-6">
-                        <div className="mb-6">
-                            <h3 className="text-lg font-semibold mb-4">Delivery Information</h3>
-                            <div className="space-y-4">
-                                <div>
-                                    <label htmlFor="name" className="block text-sm font-medium text-gray-700">Full Name</label>
-                                    <input 
-                                        type="text" 
-                                        id="name" 
-                                        value={name}
-                                        onChange={(e) => setName(e.target.value)}
-                                        className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent"
-                                        required 
-                                    />
+                    <div className="p-6 space-y-6">
+                        {errorMessage && (
+                            <div role="alert" className="bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 rounded-lg">
+                                {errorMessage}
+                            </div>
+                        )}
+
+                        <div>
+                            <h3 className="text-lg font-semibold mb-3">Delivery Information</h3>
+                            <div className="space-y-3">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label htmlFor="checkout-name" className="block text-sm font-medium text-gray-700 mb-1">
+                                            Full Name
+                                        </label>
+                                        <input
+                                            type="text"
+                                            id="checkout-name"
+                                            value={name}
+                                            onChange={(e) => setName(e.target.value)}
+                                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                                            required
+                                        />
+                                    </div>
+                                    <div>
+                                        <label htmlFor="checkout-phone" className="block text-sm font-medium text-gray-700 mb-1">
+                                            Phone Number
+                                        </label>
+                                        <input
+                                            type="tel"
+                                            id="checkout-phone"
+                                            value={phone}
+                                            onChange={(e) => setPhone(e.target.value)}
+                                            placeholder="+234 800 000 0000"
+                                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                                            required
+                                        />
+                                    </div>
                                 </div>
                                 <div>
-                                    <label htmlFor="address" className="block text-sm font-medium text-gray-700">Delivery Address</label>
-                                    <textarea 
-                                        id="address" 
-                                        rows={3}
+                                    <label htmlFor="checkout-address" className="block text-sm font-medium text-gray-700 mb-1">
+                                        Delivery Address
+                                    </label>
+                                    <textarea
+                                        id="checkout-address"
+                                        rows={2}
                                         value={address}
                                         onChange={(e) => setAddress(e.target.value)}
-                                        className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent"
+                                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary"
                                         required
-                                    ></textarea>
+                                    />
                                 </div>
                             </div>
                         </div>
 
                         <div>
-                            <h3 className="text-lg font-semibold mb-4">Payment Method</h3>
-                            <div className="space-y-4">
-                                <div onClick={() => setPaymentMethod('delivery')} className={paymentOptionClasses('delivery')}>
-                                    <input type="radio" name="paymentMethod" value="delivery" checked={paymentMethod === 'delivery'} onChange={() => {}} className="h-4 w-4 text-brand-primary focus:ring-brand-primary"/>
-                                    <label className="ml-3 block text-sm font-medium text-gray-700 cursor-pointer">Pay on Delivery</label>
-                                </div>
-
-                                <div onClick={() => setPaymentMethod('card')} className={paymentOptionClasses('card')}>
-                                    <input type="radio" name="paymentMethod" value="card" checked={paymentMethod === 'card'} onChange={() => {}} className="h-4 w-4 text-brand-primary focus:ring-brand-primary"/>
-                                    <label htmlFor="card" className="ml-3 flex items-center text-sm font-medium text-gray-700 cursor-pointer">
-                                        <CreditCardIcon className="h-5 w-5 mr-2 text-gray-600"/>
-                                        Pay with Card
-                                    </label>
-                                </div>
-                                {paymentMethod === 'card' && (
-                                    <div className="pl-8 pt-4 space-y-4 animate-fade-in-up">
-                                         <div>
-                                            <label htmlFor="cardNumber" className="block text-sm font-medium text-gray-700">Card Number</label>
-                                            <input type="text" id="cardNumber" value={cardNumber} onChange={(e) => setCardNumber(e.target.value)} placeholder="0000 0000 0000 0000" className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-primary" required />
-                                        </div>
-                                        <div className="flex gap-4">
-                                            <div className="flex-1">
-                                                <label htmlFor="expiryDate" className="block text-sm font-medium text-gray-700">Expiry (MM/YY)</label>
-                                                <input type="text" id="expiryDate" value={expiryDate} onChange={(e) => setExpiryDate(e.target.value)} placeholder="MM/YY" className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-primary" required />
-                                            </div>
-                                            <div className="flex-1">
-                                                <label htmlFor="cvc" className="block text-sm font-medium text-gray-700">CVC</label>
-                                                <input type="text" id="cvc" value={cvc} onChange={(e) => setCvc(e.target.value)} placeholder="123" className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-primary" required />
-                                            </div>
-                                        </div>
-                                    </div>
-                                )}
-
-                                <div onClick={() => setPaymentMethod('mobile')} className={paymentOptionClasses('mobile')}>
-                                    <input type="radio" name="paymentMethod" value="mobile" checked={paymentMethod === 'mobile'} onChange={() => {}} className="h-4 w-4 text-brand-primary focus:ring-brand-primary"/>
-                                     <label htmlFor="mobile" className="ml-3 flex items-center text-sm font-medium text-gray-700 cursor-pointer">
-                                        <DevicePhoneMobileIcon className="h-5 w-5 mr-2 text-gray-600"/>
-                                        Mobile Payment
-                                    </label>
-                                </div>
-                            </div>
+                            <h3 className="text-lg font-semibold mb-3">Payment Method</h3>
+                            <PaymentMethodSelector
+                                amount={subtotal}
+                                state={paymentState}
+                                onChange={setPaymentState}
+                                allowPayOnDelivery={true}
+                                deliveryLabel="Pay on Delivery (Cash or POS)"
+                                referenceCode={referenceCode}
+                            />
                         </div>
                     </div>
-                    
-                    <div className="p-6 bg-gray-50 rounded-b-lg sticky bottom-0 border-t">
+
+                    <div className="p-6 bg-gray-50 rounded-b-xl sticky bottom-0 border-t">
                         <div className="flex justify-between items-center text-xl font-bold mb-4">
                             <span>Total</span>
-                            <span>₦{subtotal.toLocaleString()}</span>
+                            <span className="tabular-nums">₦{subtotal.toLocaleString()}</span>
                         </div>
-                        <button 
+                        <button
                             type="submit"
-                            className="w-full bg-brand-primary text-white font-bold py-3 rounded-lg hover:bg-amber-600 transition-colors duration-300 transform hover:scale-105"
+                            className="w-full bg-brand-primary text-white font-bold py-3 rounded-lg hover:bg-amber-600 transition-colors"
                         >
                             {getButtonText()}
                         </button>

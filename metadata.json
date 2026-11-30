@@ -1,5 +1,8 @@
 {
   "name": "Copy of Go Kitchen",
   "description": "A modern, virtual restaurant website offering a seamless meal ordering experience, complete with an AI-powered assistant to help with your culinary questions.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
